@@ -1,0 +1,46 @@
+{
+  "version": "1",
+  "project": {
+    "name": "vsac-explorer",
+    "description": "Next.js UI for exploring VSAC (Value Set Authority Center) data via @cql-labs/vsac-api",
+    "language": "typescript",
+    "framework": "nextjs",
+    "frameworkVersion": "16.2.9",
+    "uiLibrary": "react",
+    "uiLibraryVersion": "19.2.4",
+    "styling": "tailwindcss-v4",
+    "domainApi": "@cql-labs/vsac-api",
+    "router": "app"
+  },
+  "testing": {
+    "runner": "vitest",
+    "coverageThreshold": 80,
+    "coverageProvider": "v8"
+  },
+  "quality": {
+    "linter": "eslint",
+    "linterConfig": "eslint.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "formatCheck": null
+  },
+  "ci": {
+    "system": null
+  },
+  "externalTools": {
+    "gemini": true,
+    "codex": false
+  },
+  "commands": {
+    "dev": "npm run dev",
+    "build": "npm run build",
+    "test": "npx vitest run",
+    "testWatch": "npx vitest",
+    "coverage": "npx vitest run --coverage",
+    "lint": "npm run lint",
+    "typecheck": "npx tsc --noEmit"
+  },
+  "metaswarm": {
+    "setupDate": "2026-06-16",
+    "plugin": true
+  }
+}
