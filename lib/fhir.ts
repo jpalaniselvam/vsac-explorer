@@ -38,15 +38,13 @@ export async function searchValueSets(
   pageSize: number
 ): Promise<FhirSearchResult> {
   const offset = (page - 1) * pageSize;
-  const params = new URLSearchParams({
-    'title:contains': term,
-    _count: String(pageSize),
-    _getpagesoffset: String(offset),
-  });
+  // URLSearchParams encodes colons as %3A, breaking FHIR modifier syntax (title:contains).
+  // Build the query string manually so the colon stays literal.
+  const qs = `title:contains=${encodeURIComponent(term)}&_count=${pageSize}&_getpagesoffset=${offset}`;
 
   const authHeader = `Basic ${Buffer.from(`apikey:${apiKey}`).toString('base64')}`;
 
-  const response = await fetch(`${VSAC_FHIR_BASE}/ValueSet?${params.toString()}`, {
+  const response = await fetch(`${VSAC_FHIR_BASE}/ValueSet?${qs}`, {
     headers: {
       Authorization: authHeader,
       Accept: 'application/fhir+json',
