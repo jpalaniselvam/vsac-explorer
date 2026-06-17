@@ -19,6 +19,7 @@ export interface FhirSearchResult {
 interface FhirBundleEntry {
   resource?: {
     id?: string;
+    url?: string;
     name?: string;
     title?: string;
     status?: string;
@@ -40,7 +41,7 @@ export async function searchValueSets(
   const offset = (page - 1) * pageSize;
   // URLSearchParams encodes colons as %3A, breaking FHIR modifier syntax (title:contains).
   // Build the query string manually so the colon stays literal.
-  const qs = `title:contains=${encodeURIComponent(term)}&_count=${pageSize}&_getpagesoffset=${offset}`;
+  const qs = `title:contains=${encodeURIComponent(term)}&_count=${pageSize}&_offset=${offset}`;
 
   const authHeader = `Basic ${Buffer.from(`apikey:${apiKey}`).toString('base64')}`;
 
@@ -60,14 +61,19 @@ export async function searchValueSets(
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const results: FhirValueSetEntry[] = (bundle.entry ?? [])
-    .filter((e) => e.resource?.id != null)
-    .map((e) => ({
-      oid: e.resource!.id!,
-      name: e.resource!.name ?? e.resource!.id!,
-      title: e.resource!.title,
-      status: e.resource!.status,
-      publisher: e.resource!.publisher,
-    }));
+    .filter((e) => e.resource?.url != null)
+    .map((e) => {
+      // resource.id includes a version suffix (e.g. "2.16.840.1.x-20190206").
+      // resource.url is the canonical URL without version: ".../ValueSet/2.16.840.1.x"
+      const oid = e.resource!.url!.split('/').pop()!;
+      return {
+        oid,
+        name: e.resource!.name ?? oid,
+        title: e.resource!.title,
+        status: e.resource!.status,
+        publisher: e.resource!.publisher,
+      };
+    });
 
   return { results, total, page, pageSize, totalPages };
 }
