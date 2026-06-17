@@ -1,4 +1,4 @@
-const VSAC_FHIR_BASE = 'https://vsac.nlm.nih.gov/vsac/fhir';
+const VSAC_FHIR_BASE = 'https://cts.nlm.nih.gov/fhir';
 
 export interface FhirValueSetEntry {
   oid: string;
