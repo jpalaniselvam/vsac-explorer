@@ -18,6 +18,7 @@ export function Header({ hasApiKey }: HeaderProps): React.ReactNode {
         </Link>
 
         <nav className="flex items-center gap-6">
+          <NavLink href="/search">Search</NavLink>
           <NavLink href="/programs">Browse</NavLink>
           <NavLink href="/tags">Tag Search</NavLink>
           <NavLink href="/settings">
